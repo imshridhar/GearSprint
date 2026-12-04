@@ -1,0 +1,37 @@
+{
+  "name": "@gearsprint/admin",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3001",
+    "dev:webpack": "next dev --webpack -p 3001",
+    "build": "pnpm --filter @gearsprint/shared build && next build",
+    "start": "next start -p 3001",
+    "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "seed:admin": "tsx scripts/seed-admin.ts",
+    "seed:events": "tsx scripts/seed-events.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1156.0",
+    "@gearsprint/shared": "workspace:*",
+    "bcryptjs": "^2.4.3",
+    "mongoose": "^8.5.1",
+    "next": "16.2.2",
+    "next-auth": "^4.24.7",
+    "nodemailer": "^10.0.9",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^20",
+    "@types/nodemailer": "^8.0.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "dotenv": "^16.4.7",
+    "tsx": "^4.17.0",
+    "typescript": "^5"
+  }
+}

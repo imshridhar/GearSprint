@@ -1,0 +1,38 @@
+{
+  "name": "GearSprint — Hackathons & Coding Sprints",
+  "short_name": "Events",
+  "description": "Open-source portal for hackathons, coding sprints, registrations, and live evaluation results.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d110f",
+  "theme_color": "#0d110f",
+  "orientation": "portrait",
+  "categories": ["education", "technology", "events"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "All Events & Hackathons",
+      "short_name": "Events",
+      "description": "Explore flagship hackathons, coding sprints, and challenges",
+      "url": "/events"
+    }
+  ]
+}

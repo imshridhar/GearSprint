@@ -1,0 +1,59 @@
+name: CI / Quality Assurance Pipeline
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Lint, Typecheck & Production Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      NODE_ENV: test
+      NEXT_TELEMETRY_DISABLED: 1
+      NEXTAUTH_SECRET: ci_pipeline_temporary_secret_key_32_chars_minimum_len
+      NEXTAUTH_URL: http://localhost:3001
+      MONGODB_URI: mongodb://127.0.0.1:27017/events_ci_dummy
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      NEXT_PUBLIC_ADMIN_URL: http://localhost:3001
+      NEXT_PUBLIC_WHATSAPP_CONTACT: 15550100199
+      ADMIN_EMAIL: admin@example.com
+      VAPID_SUBJECT: mailto:admin@example.com
+
+    steps:
+      - name: Checkout Code Repository
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.0
+
+      - name: Setup Node.js (v20)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Shared Core Library (@gearsprint/shared)
+        run: pnpm build:shared
+
+      - name: Monorepo TypeScript Verification
+        run: pnpm typecheck
+
+      - name: Code Quality & Lint Verification
+        run: pnpm lint
+
+      - name: Full Production Build (@gearsprint/shared, @gearsprint/web, @gearsprint/admin)
+        run: pnpm build

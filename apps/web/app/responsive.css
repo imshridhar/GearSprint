@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Mobile Responsiveness Enhancements — Events
+   Guarantees zero horizontal blowout and flawless responsive layouts
+   across all mobile device viewports (320px to 768px+).
+   ========================================================================== */
+
+/* 1. Viewport Clipping Protection */
+html,
+body,
+#main-content,
+.site-shell,
+main {
+  max-width: 100% !important;
+  overflow-x: clip !important;
+}
+
+/* 2. Hero Headline & Mobile Typography */
+@media (max-width: 768px) {
+  .hero-topline {
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .hero-title-stacked {
+    max-width: 100% !important;
+    font-size: clamp(1.95rem, 6.8vw, 2.85rem) !important;
+    line-height: 1.06 !important;
+    letter-spacing: -0.02em !important;
+    word-break: normal !important;
+  }
+
+  .hero-line {
+    display: block !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    max-width: 100% !important;
+  }
+
+  .section-kicker {
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    max-width: 100% !important;
+    letter-spacing: 0.16em !important;
+  }
+
+  .hero-main,
+  .hero-copy,
+  .hero-actions,
+  .hero-panel {
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+
+@media (max-width: 540px) {
+  .home-hero {
+    padding-left: clamp(16px, 4.5vw, 22px) !important;
+    padding-right: clamp(16px, 4.5vw, 22px) !important;
+  }
+
+  .page-hero {
+    padding-left: clamp(16px, 4.5vw, 22px) !important;
+    padding-right: clamp(16px, 4.5vw, 22px) !important;
+  }
+
+  .section-shell {
+    padding-left: clamp(16px, 4.5vw, 22px) !important;
+    padding-right: clamp(16px, 4.5vw, 22px) !important;
+  }
+
+  .hero-title-stacked {
+    font-size: clamp(1.68rem, 7.2vw, 2.15rem) !important;
+    line-height: 1.08 !important;
+  }
+
+  .hero-line {
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .hero-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 12px !important;
+  }
+
+  .hero-actions .primary-button,
+  .hero-actions .secondary-link {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-title-stacked {
+    font-size: clamp(1.4rem, 6.8vw, 1.68rem) !important;
+    line-height: 1.08 !important;
+  }
+
+  .section-kicker {
+    font-size: 0.64rem !important;
+    letter-spacing: 0.12em !important;
+  }
+}
+
+@media (max-width: 340px) {
+  .hero-title-stacked {
+    font-size: clamp(1.22rem, 6.4vw, 1.38rem) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.025em !important;
+  }
+}
+

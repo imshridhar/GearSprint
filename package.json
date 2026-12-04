@@ -1,0 +1,27 @@
+{
+  "name": "gearsprint-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GearSprint — hackathons portal, evaluator workspace, admin dashboard, and shared library",
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "dev:web": "pnpm --filter @gearsprint/web dev",
+    "dev:admin": "pnpm --filter @gearsprint/admin dev",
+    "dev:admin:webpack": "pnpm --filter @gearsprint/admin dev:webpack",
+    "build:shared": "pnpm --filter @gearsprint/shared build",
+    "build:web": "pnpm --filter @gearsprint/web build",
+    "build:admin": "pnpm --filter @gearsprint/admin build",
+    "build": "pnpm build:shared && pnpm build:web && pnpm build:admin",
+    "lint": "pnpm -r --workspace-concurrency=1 lint",
+    "typecheck": "pnpm build:shared && pnpm -r --workspace-concurrency=1 typecheck",
+    "seed:admin": "pnpm --filter @gearsprint/admin seed:admin",
+    "seed:events": "pnpm --filter @gearsprint/admin seed:events",
+    "generate-vapid": "npx web-push generate-vapid-keys"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "web-push": "^3.6.7"
+  }
+}
